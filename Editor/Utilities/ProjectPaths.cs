@@ -10,7 +10,7 @@ namespace UnityMcp {
     /// Prevents access to files outside the project root or files excluded by .gitignore.
     /// </summary>
     public static class ProjectPaths {
-        // MARK: Root
+        // Root
         public static string ProjectRoot {
             get {
                 var root = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
@@ -18,7 +18,7 @@ namespace UnityMcp {
             }
         }
 
-        // MARK: Public
+        // Public
         public static bool TryResolveAllowedPath(string relPath, bool isDirectory, GitIgnore ignore,
             out string fullPath, out string error) {
             fullPath = null;
@@ -89,7 +89,7 @@ namespace UnityMcp {
             foreach (var e in EnumerateRecursive(root, root, ignore)) yield return e;
         }
 
-        // MARK: Internal
+        // Internal
         static IEnumerable<(string path, string kind)> EnumerateRecursive(string root, string dir,
             GitIgnore ignore) {
             IEnumerable<string> entries;

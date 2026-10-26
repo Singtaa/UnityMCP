@@ -149,7 +149,7 @@ namespace UnityMcp {
             return IsRunning;
         }
 
-        // MARK: Public API
+        // Public API
         public static async Task<bool> EnsureServerRunning() {
             // First, try to reattach to a process we started before domain reload
             if (TryReattachToProcess()) {
@@ -269,7 +269,7 @@ namespace UnityMcp {
             };
         }
 
-        // MARK: Internal
+        // Internal
         static string FindServerFolder() {
             var packagePath = GetPackagePath();
             if (string.IsNullOrEmpty(packagePath)) return null;
@@ -465,7 +465,7 @@ namespace UnityMcp {
             }
         }
 
-        // MARK: Multi-Editor Support
+        // Multi-Editor Support
         class ServerProbeResult {
             public bool Listening;       // Something accepted the TCP connection
             public bool Responded;       // It answered the bridge.identify handshake (it's a UnityMcp hub)

@@ -11,7 +11,7 @@ namespace UnityMcp {
     /// falls back to Application.logMessageReceivedThreaded otherwise.
     /// </summary>
     public static class ConsoleCapture {
-        // MARK: Fallback
+        // Fallback
         struct FallbackEntry {
             public LogType type;
             public string condition;
@@ -85,7 +85,7 @@ namespace UnityMcp {
             return sb.ToString();
         }
 
-        // MARK: UnityConsole
+        // UnityConsole
         public static bool TryReadUnityConsole(int maxEntries, out string text) {
             text = null;
 

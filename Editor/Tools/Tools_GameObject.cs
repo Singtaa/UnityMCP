@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 
 namespace UnityMcp {
     public static class Tools_GameObject {
-        // MARK: Create
+        // Create
         public static ToolResult Create(JObject args) {
             var name = args.Value<string>("name") ?? "GameObject";
             var parentId = args.Value<string>("parent");
@@ -43,7 +43,7 @@ namespace UnityMcp {
             }));
         }
 
-        // MARK: Delete
+        // Delete
         public static ToolResult Delete(JObject args) {
             var id = args.Value<string>("target");
             if (string.IsNullOrEmpty(id)) return ToolResultUtil.Text("Missing param: target", true);
@@ -61,7 +61,7 @@ namespace UnityMcp {
             return ToolResultUtil.Text($"Deleted: {path}");
         }
 
-        // MARK: Find
+        // Find
         public static ToolResult Find(JObject args) {
             var nameQuery = args.Value<string>("name");
             var tag = args.Value<string>("tag");
@@ -125,7 +125,7 @@ namespace UnityMcp {
             };
         }
 
-        // MARK: SetActive
+        // SetActive
         public static ToolResult SetActive(JObject args) {
             var id = args.Value<string>("target");
             var active = args.Value<bool?>("active") ?? true;
@@ -143,7 +143,7 @@ namespace UnityMcp {
             return ToolResultUtil.Text($"Set active={active}: {GameObjectResolver.GetQualifiedPath(go)}");
         }
 
-        // MARK: SetParent
+        // SetParent
         public static ToolResult SetParent(JObject args) {
             var id = args.Value<string>("target");
             var parentId = args.Value<string>("parent");
@@ -170,7 +170,7 @@ namespace UnityMcp {
             return ToolResultUtil.Text($"Reparented: {GameObjectResolver.GetQualifiedPath(go)}");
         }
 
-        // MARK: Rename
+        // Rename
         public static ToolResult Rename(JObject args) {
             var id = args.Value<string>("target");
             var newName = args.Value<string>("name");
@@ -192,7 +192,7 @@ namespace UnityMcp {
             }));
         }
 
-        // MARK: Duplicate
+        // Duplicate
         public static ToolResult Duplicate(JObject args) {
             var id = args.Value<string>("target");
 

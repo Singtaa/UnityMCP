@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace UnityMcp {
     public static class Tools_Transform {
-        // MARK: Get
+        // Get
         public static ToolResult Get(JObject args) {
             var id = args.Value<string>("target");
             var space = args.Value<string>("space")?.ToLowerInvariant() ?? "world";
@@ -39,7 +39,7 @@ namespace UnityMcp {
             return ToolResultUtil.Text(JsonConvert.SerializeObject(data, Formatting.Indented));
         }
 
-        // MARK: Set
+        // Set
         public static ToolResult Set(JObject args) {
             var id = args.Value<string>("target");
             var space = args.Value<string>("space")?.ToLowerInvariant() ?? "local";
@@ -75,7 +75,7 @@ namespace UnityMcp {
             return ToolResultUtil.Text("Transform updated.");
         }
 
-        // MARK: Translate
+        // Translate
         public static ToolResult Translate(JObject args) {
             var id = args.Value<string>("target");
             var delta = args["delta"] as JArray;
@@ -103,7 +103,7 @@ namespace UnityMcp {
             }));
         }
 
-        // MARK: Rotate
+        // Rotate
         public static ToolResult Rotate(JObject args) {
             var id = args.Value<string>("target");
             var euler = args["euler"] as JArray;
@@ -131,7 +131,7 @@ namespace UnityMcp {
             }));
         }
 
-        // MARK: LookAt
+        // LookAt
         public static ToolResult LookAt(JObject args) {
             var id = args.Value<string>("target");
             var point = args["point"] as JArray;
@@ -167,7 +167,7 @@ namespace UnityMcp {
             }));
         }
 
-        // MARK: Reset
+        // Reset
         public static ToolResult Reset(JObject args) {
             var id = args.Value<string>("target");
             var resetPosition = args.Value<bool?>("position") ?? true;
@@ -192,7 +192,7 @@ namespace UnityMcp {
             return ToolResultUtil.Text("Transform reset.");
         }
 
-        // MARK: Helpers
+        // Helpers
         static float[] V3(Vector3 v) => new[] { v.x, v.y, v.z };
 
         static Vector3 ToV3(JArray arr) {

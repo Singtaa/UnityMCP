@@ -52,11 +52,11 @@ namespace UnityMcp {
             }
         }
 
-        // MARK: Config
+        // Config
         readonly string _host;
         readonly int _port;
 
-        // MARK: State
+        // State
         TcpClient _client;
         NetworkStream _stream;
         Thread _thread;
@@ -140,7 +140,7 @@ namespace UnityMcp {
             }
         }
 
-        // MARK: Lifecycle
+        // Lifecycle
         public void Start() {
             if (_thread != null) return;
             _disposed = false;
@@ -185,7 +185,7 @@ namespace UnityMcp {
             } catch { }
         }
 
-        // MARK: Loop
+        // Loop
         void Loop() {
             if (_disposed || _stopEvent.IsSet || ShouldStop) return;
 
@@ -333,7 +333,7 @@ namespace UnityMcp {
             }
         }
 
-        // MARK: Read
+        // Read
         void ReadLoop() {
             while (!_disposed && !_stopEvent.IsSet && !ShouldStop) {
                 NetworkStream s;
@@ -475,7 +475,7 @@ namespace UnityMcp {
             }
         }
 
-        // MARK: Send
+        // Send
         void SendLine(string line) {
             if (string.IsNullOrEmpty(line) || _disposed) return;
 

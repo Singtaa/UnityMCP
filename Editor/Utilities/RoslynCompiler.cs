@@ -16,7 +16,7 @@ namespace UnityMcp {
     /// and the reference cache.
     /// </summary>
     public static class RoslynCompiler {
-        // MARK: Types
+        // Types
         public sealed class Diag {
             public string severity;
             public string id;
@@ -32,7 +32,7 @@ namespace UnityMcp {
             public long compileMs;
         }
 
-        // MARK: Candidates
+        // Candidates
         // Folders (relative to EditorApplication.applicationContentsPath) that may contain
         // a loadable Roslyn. Probed in order; the first that passes an end-to-end
         // validation compile wins. The msbuild copy comes first: it is a net472 build with
@@ -52,7 +52,7 @@ namespace UnityMcp {
         static readonly Regex _diagPattern = new Regex(
             @"^(?:[^(]*\((\d+),(\d+)\): )?(hidden|info|warning|error)\s+(\S+): (.*)$");
 
-        // MARK: State
+        // State
         static bool _probed;
         static string _loadError;
         static string _description;
@@ -72,7 +72,7 @@ namespace UnityMcp {
         /// <summary>Human-readable description of the loaded compiler (null until loaded).</summary>
         public static string Description => _description;
 
-        // MARK: Probe
+        // Probe
         /// <summary>
         /// Loads and validates a bundled Roslyn. Returns null when the compiler is ready,
         /// otherwise a message explaining why none could be loaded. Cached per domain.
@@ -118,7 +118,7 @@ namespace UnityMcp {
             return _loadError;
         }
 
-        // MARK: Compile
+        // Compile
         /// <summary>
         /// Compiles <paramref name="source"/> into an in-memory assembly referencing every
         /// non-dynamic assembly in the current domain. The loaded assembly persists until
@@ -179,7 +179,7 @@ namespace UnityMcp {
             return result;
         }
 
-        // MARK: Loading
+        // Loading
         static void LoadCandidate(string dir) {
             _resolveDir = dir;
             if (!_resolverRegistered) {
@@ -228,7 +228,7 @@ namespace UnityMcp {
             return arr;
         }
 
-        // MARK: Reflection Helpers
+        // Reflection Helpers
         // Overload selection by (name, first parameter type), remaining parameters filled
         // with their declared defaults. Keeps us compatible across Roslyn API revisions
         // that append optional parameters.

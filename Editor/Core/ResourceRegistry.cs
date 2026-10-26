@@ -67,7 +67,7 @@ namespace UnityMcp {
             return _handlers.Keys;
         }
 
-        // MARK: Resource Handlers
+        // Resource Handlers
 
         static ResourceResult ReadConsoleLogs(string uri, JObject args) {
             var maxEntries = args?.Value<int?>("maxEntries") ?? 500;

@@ -37,7 +37,7 @@ namespace UnityMcp {
             "using Random = UnityEngine.Random;",
         };
 
-        // MARK: Eval
+        // Eval
         public static ToolResult Eval(JObject args) {
             var code = args.Value<string>("code");
             if (string.IsNullOrEmpty(code))
@@ -117,7 +117,7 @@ namespace UnityMcp {
             }, Formatting.Indented));
         }
 
-        // MARK: Snippet Wrapping
+        // Snippet Wrapping
         internal static void SplitUsings(string code, out List<string> usings, out string body,
             out int bodyStartInSnippet) {
             usings = new List<string>();
@@ -166,7 +166,7 @@ namespace UnityMcp {
             return sb.ToString();
         }
 
-        // MARK: Helpers
+        // Helpers
         static bool IsCovered(List<string> userUsings, string defaultUsing) {
             var eq = defaultUsing.IndexOf('=');
             if (eq >= 0) {

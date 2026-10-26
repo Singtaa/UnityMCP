@@ -49,7 +49,7 @@ const RETRY_DELAY_MS = 500
 const ATTEMPT_TIMEOUT_MS = 120000
 const FALLBACK_PROTOCOL_VERSION = "2025-03-26"
 
-// MARK: Project resolution
+// Project resolution
 function walkUpToUnityProject(start) {
     let dir = path.resolve(start)
     for (;;) {
@@ -81,7 +81,7 @@ function readBeacon(projectRoot) {
     return null
 }
 
-// MARK: Tools cache
+// Tools cache
 // The last successful tools/list result per project, so a session that starts
 // with the editor closed still registers the full tool set immediately (calls
 // error gracefully until the editor is up). Best-effort on every path.
@@ -126,7 +126,7 @@ function readToolsCache(root, dir = defaultCacheDir()) {
     return null
 }
 
-// MARK: Beacon watching
+// Beacon watching
 // Identity of the editor behind the beacon. A domain reload rewrites the
 // beacon with the same url+pid (no change); a newly opened editor has a new
 // pid (and possibly an auto-allocated port), which is what should trigger a
@@ -135,7 +135,7 @@ function beaconKey(beacon) {
     return beacon ? `${beacon.url}|${beacon.pid}` : null
 }
 
-// MARK: Forwarding
+// Forwarding
 const projectRoot = findProjectRoot(process.env, process.cwd())
 
 function notRunningMessage() {
@@ -202,7 +202,7 @@ async function forwardWithRetry(msg) {
     }
 }
 
-// MARK: Local protocol handling
+// Local protocol handling
 function initializeResult(requestedVersion) {
     return {
         protocolVersion: requestedVersion || FALLBACK_PROTOCOL_VERSION,
@@ -224,7 +224,7 @@ function initializeResult(requestedVersion) {
     }
 }
 
-// MARK: Beacon watcher (started once the client has initialized)
+// Beacon watcher (started once the client has initialized)
 let _lastBeaconKey = null
 let _watcherTimer = null
 
@@ -322,7 +322,7 @@ async function handleMessage(msg) {
     }
 }
 
-// MARK: Main loop
+// Main loop
 function main() {
     process.stderr.write(`[unity-mcp stdio] v${LAUNCHER_VERSION} project=${projectRoot || "(none)"}\n`)
 

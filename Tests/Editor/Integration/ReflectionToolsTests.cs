@@ -4,7 +4,7 @@ using NUnit.Framework;
 namespace UnityMcp.Tests {
     [TestFixture]
     public class ReflectionToolsTests {
-        // MARK: SearchTypes Tests
+        // SearchTypes Tests
         [Test]
         public void SearchTypes_FindsGameObject() {
             var args = new JObject {
@@ -85,7 +85,7 @@ namespace UnityMcp.Tests {
             Assert.That(result.content[0].text, Does.Contain("Missing param: pattern"));
         }
 
-        // MARK: GetTypeInfo Tests
+        // GetTypeInfo Tests
         [Test]
         public void GetTypeInfo_ReturnsValidInfo() {
             var args = new JObject {
@@ -140,7 +140,7 @@ namespace UnityMcp.Tests {
             Assert.That(result.content[0].text, Does.Contain("Type not found"));
         }
 
-        // MARK: GetMethodInfo Tests
+        // GetMethodInfo Tests
         [Test]
         public void GetMethodInfo_FindsOverloads() {
             var args = new JObject {
@@ -185,7 +185,7 @@ namespace UnityMcp.Tests {
             Assert.That(result.content[0].text, Does.Contain("Method not found"));
         }
 
-        // MARK: GetAssemblies Tests
+        // GetAssemblies Tests
         [Test]
         public void GetAssemblies_ReturnsAssemblies() {
             var args = new JObject {
@@ -224,7 +224,7 @@ namespace UnityMcp.Tests {
             }
         }
 
-        // MARK: Decompile Tests
+        // Decompile Tests
         [Test]
         public void Decompile_ReturnsSource() {
             var args = new JObject {
@@ -291,7 +291,7 @@ namespace UnityMcp.Tests {
             Assert.That(result.content[0].text, Does.Contain("Type not found"));
         }
 
-        // MARK: InvokeStatic Tests
+        // InvokeStatic Tests
         [Test]
         public void InvokeStatic_PropertyGetter_Works() {
             var args = new JObject {
@@ -376,7 +376,7 @@ namespace UnityMcp.Tests {
             Assert.AreEqual("PropertyNotFound", json["errorType"].Value<string>());
         }
 
-        // MARK: GetPublicApi Tests
+        // GetPublicApi Tests
         [Test]
         public void GetPublicApi_ReturnsFormattedApi() {
             var args = new JObject {

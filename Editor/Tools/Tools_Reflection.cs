@@ -14,7 +14,7 @@ namespace UnityMcp {
     /// MCP tools for reflection-based type inspection and static method invocation.
     /// </summary>
     public static class Tools_Reflection {
-        // MARK: SearchTypes
+        // SearchTypes
         public static ToolResult SearchTypes(JObject args) {
             var pattern = args.Value<string>("pattern");
             if (string.IsNullOrEmpty(pattern))
@@ -67,7 +67,7 @@ namespace UnityMcp {
             return ToolResultUtil.Text(JsonConvert.SerializeObject(response, Formatting.Indented));
         }
 
-        // MARK: GetTypeInfo
+        // GetTypeInfo
         public static ToolResult GetTypeInfo(JObject args) {
             var typeName = args.Value<string>("typeName");
             if (string.IsNullOrEmpty(typeName))
@@ -169,7 +169,7 @@ namespace UnityMcp {
             return ToolResultUtil.Text(JsonConvert.SerializeObject(response, Formatting.Indented));
         }
 
-        // MARK: GetMethodInfo
+        // GetMethodInfo
         public static ToolResult GetMethodInfo(JObject args) {
             var typeName = args.Value<string>("typeName");
             var methodName = args.Value<string>("methodName");
@@ -244,7 +244,7 @@ namespace UnityMcp {
             return ToolResultUtil.Text(JsonConvert.SerializeObject(response, Formatting.Indented));
         }
 
-        // MARK: GetAssemblies
+        // GetAssemblies
         public static ToolResult GetAssemblies(JObject args) {
             var filter = args.Value<string>("filter");
             var includeSystem = args.Value<bool?>("includeSystem") ?? false;
@@ -292,7 +292,7 @@ namespace UnityMcp {
             return ToolResultUtil.Text(JsonConvert.SerializeObject(response, Formatting.Indented));
         }
 
-        // MARK: Decompile
+        // Decompile
         public static ToolResult Decompile(JObject args) {
             var typeName = args.Value<string>("typeName");
             if (string.IsNullOrEmpty(typeName))
@@ -374,7 +374,7 @@ namespace UnityMcp {
             return string.Join("\n\n// --- Overload ---\n\n", sources);
         }
 
-        // MARK: GetPublicApi
+        // GetPublicApi
         /// <summary>
         /// Returns a formatted C#-like public interface of a type.
         /// Much more concise than GetTypeInfo: shows just the public API shape.
@@ -562,7 +562,7 @@ namespace UnityMcp {
             return $"{FormatTypeName(prop.PropertyType)} {prop.Name} {{ {string.Join("; ", accessors)}; }}";
         }
 
-        // MARK: InvokeStatic
+        // InvokeStatic
         public static ToolResult InvokeStatic(JObject args) {
             var typeName = args.Value<string>("typeName");
             var memberName = args.Value<string>("methodName");
@@ -690,7 +690,7 @@ namespace UnityMcp {
             }
         }
 
-        // MARK: Helper Methods
+        // Helper Methods
         static Type FindType(string typeName) {
             // Try direct lookup first
             var type = Type.GetType(typeName);

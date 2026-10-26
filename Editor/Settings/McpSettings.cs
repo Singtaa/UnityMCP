@@ -10,7 +10,7 @@ namespace UnityMcp {
     /// </summary>
     [Serializable]
     public class McpSettings {
-        // MARK: Singleton
+        // Singleton
         static McpSettings _instance;
         static readonly string SettingsPath = "ProjectSettings/McpSettings.json";
 
@@ -23,7 +23,7 @@ namespace UnityMcp {
             }
         }
 
-        // MARK: Settings Fields
+        // Settings Fields
         [SerializeField] int httpPort = 5173;
         [SerializeField] int ipcPort = 52100;
         [SerializeField] string host = "127.0.0.1";
@@ -33,7 +33,7 @@ namespace UnityMcp {
         [SerializeField] string authToken = "";
         [SerializeField] bool verboseLogging = false;
 
-        // MARK: Public Properties
+        // Public Properties
         public static int HttpPort {
             get => Instance.httpPort;
             set {
@@ -56,7 +56,7 @@ namespace UnityMcp {
             }
         }
 
-        // MARK: Machine-Local Port Overrides
+        // Machine-Local Port Overrides
         // Auto-allocated ports live in UserSettings (gitignored, per-machine), NOT in the
         // team-shared ProjectSettings file: persisting an allocation there would commit one
         // machine's port shuffle to the whole team and make ports drift over time via VCS.
@@ -194,7 +194,7 @@ namespace UnityMcp {
             }
         }
 
-        // MARK: Persistence
+        // Persistence
         static void Load() {
             _instance = new McpSettings();
 
@@ -233,7 +233,7 @@ namespace UnityMcp {
             return Convert.ToBase64String(bytes);
         }
 
-        // MARK: Defaults
+        // Defaults
         public static void ResetToDefaults() {
             _instance = new McpSettings();
             Save();

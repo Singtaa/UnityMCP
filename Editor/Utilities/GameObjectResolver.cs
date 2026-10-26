@@ -9,7 +9,7 @@ namespace UnityMcp {
     /// Resolves GameObjects from various identifier formats.
     /// </summary>
     public static class GameObjectResolver {
-        // MARK: Resolve
+        // Resolve
         /// <summary>
         /// Resolves a GameObject from various identifier formats:
         /// - "#12345" = instanceId
@@ -104,7 +104,7 @@ namespace UnityMcp {
             return true;
         }
 
-        // MARK: Path
+        // Path
         public static string GetPath(GameObject go) {
             if (go == null) return "";
             var parts = new Stack<string>();

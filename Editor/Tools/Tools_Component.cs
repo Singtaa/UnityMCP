@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace UnityMcp {
     public static class Tools_Component {
-        // MARK: List
+        // List
         public static ToolResult List(JObject args) {
             var id = args.Value<string>("target");
             if (string.IsNullOrEmpty(id)) return ToolResultUtil.Text("Missing param: target", true);
@@ -37,7 +37,7 @@ namespace UnityMcp {
             return ToolResultUtil.Text(JsonConvert.SerializeObject(list, Formatting.Indented));
         }
 
-        // MARK: Add
+        // Add
         public static ToolResult Add(JObject args) {
             var id = args.Value<string>("target");
             var typeName = args.Value<string>("type");
@@ -67,7 +67,7 @@ namespace UnityMcp {
             }));
         }
 
-        // MARK: Remove
+        // Remove
         public static ToolResult Remove(JObject args) {
             var id = args.Value<string>("target");
             var typeName = args.Value<string>("type");
@@ -108,7 +108,7 @@ namespace UnityMcp {
             return ToolResultUtil.Text("Component removed.");
         }
 
-        // MARK: SetEnabled
+        // SetEnabled
         public static ToolResult SetEnabled(JObject args) {
             var id = args.Value<string>("target");
             var typeName = args.Value<string>("type");
@@ -149,7 +149,7 @@ namespace UnityMcp {
             return ToolResultUtil.Text("Component is not a Behaviour and cannot be enabled/disabled.", true);
         }
 
-        // MARK: GetProperties
+        // GetProperties
         public static ToolResult GetProperties(JObject args) {
             var id = args.Value<string>("target");
             var typeName = args.Value<string>("type");
@@ -202,7 +202,7 @@ namespace UnityMcp {
             }, Formatting.Indented));
         }
 
-        // MARK: SetProperty
+        // SetProperty
         public static ToolResult SetProperty(JObject args) {
             var id = args.Value<string>("target");
             var typeName = args.Value<string>("type");
@@ -255,7 +255,7 @@ namespace UnityMcp {
             return ToolResultUtil.Text($"Set {propertyPath} on {comp.GetType().Name}");
         }
 
-        // MARK: Helpers
+        // Helpers
         static Type FindComponentType(string name) {
             if (string.IsNullOrEmpty(name)) return null;
 

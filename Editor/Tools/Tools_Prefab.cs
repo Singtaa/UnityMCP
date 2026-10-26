@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace UnityMcp {
     public static class Tools_Prefab {
-        // MARK: Load
+        // Load
         /// <summary>
         /// Load a prefab asset for inspection/editing. Returns the prefab's root GameObject info
         /// and component list. For editing, use unity_component_get_properties/set_property with
@@ -68,7 +68,7 @@ namespace UnityMcp {
             return ToolResultUtil.Text(JsonConvert.SerializeObject(result, Formatting.Indented));
         }
 
-        // MARK: Save
+        // Save
         /// <summary>
         /// Save changes to a prefab asset. This should be called after modifying prefab
         /// components/properties via unity_component_set_property.
@@ -128,7 +128,7 @@ namespace UnityMcp {
             }
         }
 
-        // MARK: GetHierarchy
+        // GetHierarchy
         /// <summary>
         /// Get the full hierarchy of a prefab, including all children and their components.
         /// </summary>
@@ -189,7 +189,7 @@ namespace UnityMcp {
             };
         }
 
-        // MARK: FindComponent
+        // FindComponent
         /// <summary>
         /// Find a component within a prefab by path (e.g., "Child/GrandChild") and type.
         /// </summary>
@@ -250,7 +250,7 @@ namespace UnityMcp {
             }, Formatting.Indented));
         }
 
-        // MARK: Helpers
+        // Helpers
         static Type FindComponentType(string name) {
             if (string.IsNullOrEmpty(name)) return null;
 

@@ -58,7 +58,7 @@ namespace UnityMcp {
                 : output);
         }
 
-        // MARK: CLI discovery
+        // CLI discovery
         static string FindClaudeCli() {
             var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
 
@@ -103,7 +103,7 @@ namespace UnityMcp {
             return null;
         }
 
-        // MARK: Process helper
+        // Process helper
         static (int exitCode, string output) Execute(string fileName, string args, int timeoutMs = TimeoutMs) {
             try {
                 // .cmd/.bat can't be exec'd directly without the shell

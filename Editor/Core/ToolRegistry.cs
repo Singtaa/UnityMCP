@@ -13,7 +13,7 @@ namespace UnityMcp {
     /// Maps tool names to handlers and executes tool calls from the TCP client.
     /// </summary>
     public static class ToolRegistry {
-        // MARK: Types
+        // Types
         public delegate ToolResult Handler(JObject args);
 
         sealed class HierarchyEntry {
@@ -29,7 +29,7 @@ namespace UnityMcp {
             public string kind;
         }
 
-        // MARK: State
+        // State
         static bool _init;
         static Dictionary<string, Handler> _handlers;
 
@@ -179,7 +179,7 @@ namespace UnityMcp {
             return _handlers.Keys;
         }
 
-        // MARK: Args Helpers
+        // Args Helpers
         static string GetString(JObject args, string name, string def = "") {
             if (args == null) return def;
             var tok = args[name];
@@ -203,7 +203,7 @@ namespace UnityMcp {
             return def;
         }
 
-        // MARK: Built-in Tools
+        // Built-in Tools
         static ToolResult Ping(JObject args) {
             return ToolResultUtil.Text("pong");
         }

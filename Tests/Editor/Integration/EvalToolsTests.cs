@@ -17,7 +17,7 @@ namespace UnityMcp.Tests {
             return JObject.Parse(result.content[0].text);
         }
 
-        // MARK: Expression Form
+        // Expression Form
         [Test]
         public void Expression_ReturnsValue() {
             var json = Run("1 + 1");
@@ -54,7 +54,7 @@ namespace UnityMcp.Tests {
             Assert.IsTrue(json["isNull"].Value<bool>());
         }
 
-        // MARK: Statement Form
+        // Statement Form
         [Test]
         public void Statements_WithReturn_ReturnsValue() {
             var json = Run("var x = 40; return x + 2;");
@@ -72,7 +72,7 @@ namespace UnityMcp.Tests {
             Assert.IsTrue(json["isNull"].Value<bool>());
         }
 
-        // MARK: Usings
+        // Usings
         [Test]
         public void DefaultUsings_LinqAvailable() {
             var json = Run("Enumerable.Range(1, 10).Sum()");
@@ -103,7 +103,7 @@ namespace UnityMcp.Tests {
             Assert.IsTrue(json["result"].Value<bool>());
         }
 
-        // MARK: Unity API
+        // Unity API
         [Test]
         public void UnityApi_CreateAndDestroyGameObject() {
             var json = Run(
@@ -132,7 +132,7 @@ namespace UnityMcp.Tests {
             if (leftover != null) Object.DestroyImmediate(leftover);
         }
 
-        // MARK: Errors
+        // Errors
         [Test]
         public void CompileError_ReturnsDiagnostics() {
             var result = Tools_Eval.Eval(new JObject { ["code"] = "this is not C# at all" });
@@ -170,7 +170,7 @@ namespace UnityMcp.Tests {
             Assert.AreEqual("MissingParameter", json["errorType"].Value<string>());
         }
 
-        // MARK: Performance Contract
+        // Performance Contract
         [Test]
         public void WarmCompile_ReportsTimings() {
             Run("1"); // ensure warm

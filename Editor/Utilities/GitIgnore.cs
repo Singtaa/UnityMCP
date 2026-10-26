@@ -9,7 +9,7 @@ namespace UnityMcp {
     /// Used to prevent MCP from exposing sensitive files.
     /// </summary>
     public sealed class GitIgnore {
-        // MARK: Pattern
+        // Pattern
         sealed class Pattern {
             public bool negated;
             public bool dirOnly;
@@ -20,7 +20,7 @@ namespace UnityMcp {
 
         readonly List<Pattern> _patterns = new List<Pattern>();
 
-        // MARK: Load
+        // Load
         public static GitIgnore LoadFromRootGitIgnore(string projectRoot) {
             var gi = new GitIgnore();
 
@@ -89,7 +89,7 @@ namespace UnityMcp {
             return gi;
         }
 
-        // MARK: Match
+        // Match
         public bool IsIgnored(string relUnix, bool isDirectory) {
             // Normalize path: forward slashes, no leading/trailing slashes
             var p = relUnix.Replace("\\", "/").Trim('/');
@@ -135,7 +135,7 @@ namespace UnityMcp {
             return ignored;
         }
 
-        // MARK: Regex
+        // Regex
         static Regex BuildRegex(string pattern, bool anchored) {
             // Convert gitignore glob to regex
             var regexPattern = GlobToRegex(pattern);
@@ -211,7 +211,7 @@ namespace UnityMcp {
             return sb.ToString();
         }
 
-        // MARK: Debug
+        // Debug
         public string DebugDump() {
             var sb = new System.Text.StringBuilder();
             sb.AppendLine($"Loaded {_patterns.Count} patterns:");

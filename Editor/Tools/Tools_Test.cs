@@ -149,7 +149,7 @@ namespace UnityMcp {
             }
         }
 
-        // MARK: Tool Handlers
+        // Tool Handlers
 
         /// <summary>
         /// Lists all available tests in the project.
@@ -534,7 +534,7 @@ namespace UnityMcp {
             }
         }
 
-        // MARK: Helper Methods
+        // Helper Methods
 
         /// <summary>
         /// The one mode a run executes, or null for anything else, "all" included.
@@ -779,7 +779,7 @@ namespace UnityMcp {
             return results;
         }
 
-        // MARK: Internal Types
+        // Internal Types
 
         class TestRunState {
             public string runId;

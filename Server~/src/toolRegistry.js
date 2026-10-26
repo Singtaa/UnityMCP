@@ -1,7 +1,7 @@
 "use strict"
 
 const _defs = [
-    // MARK: Bridge
+    // Bridge
     {
         safeName: "unity_bridge_ping",
         bridgeName: "unity.bridge.ping",
@@ -21,7 +21,7 @@ const _defs = [
         inputSchema: { type: "object", properties: {}, additionalProperties: false },
     },
 
-    // MARK: Playmode
+    // Playmode
     {
         safeName: "unity_playmode_enter",
         bridgeName: "unity.playmode.enter",
@@ -35,7 +35,7 @@ const _defs = [
         inputSchema: { type: "object", properties: {}, additionalProperties: false },
     },
 
-    // MARK: Console
+    // Console
     {
         safeName: "unity_console_logs",
         bridgeName: "unity.console.logs",
@@ -47,7 +47,7 @@ const _defs = [
         },
     },
 
-    // MARK: Hierarchy (legacy)
+    // Hierarchy (legacy)
     {
         safeName: "unity_hierarchy_list",
         bridgeName: "unity.hierarchy.list",
@@ -55,7 +55,7 @@ const _defs = [
         inputSchema: { type: "object", properties: {}, additionalProperties: false },
     },
 
-    // MARK: Project
+    // Project
     {
         safeName: "unity_project_list_files",
         bridgeName: "unity.project.listFiles",
@@ -174,7 +174,7 @@ const _defs = [
         },
     },
 
-    // MARK: Scene
+    // Scene
     {
         safeName: "unity_scene_list",
         bridgeName: "unity.scene.list",
@@ -232,7 +232,7 @@ const _defs = [
         },
     },
 
-    // MARK: GameObject
+    // GameObject
     {
         safeName: "unity_gameobject_create",
         bridgeName: "unity.gameobject.create",
@@ -332,7 +332,7 @@ const _defs = [
         },
     },
 
-    // MARK: Component
+    // Component
     {
         safeName: "unity_component_list",
         bridgeName: "unity.component.list",
@@ -424,7 +424,7 @@ const _defs = [
         },
     },
 
-    // MARK: Transform
+    // Transform
     {
         safeName: "unity_transform_get",
         bridgeName: "unity.transform.get",
@@ -518,7 +518,7 @@ const _defs = [
         },
     },
 
-    // MARK: Selection
+    // Selection
     {
         safeName: "unity_selection_get",
         bridgeName: "unity.selection.get",
@@ -551,7 +551,7 @@ const _defs = [
         },
     },
 
-    // MARK: Editor
+    // Editor
     {
         safeName: "unity_editor_execute_menu_item",
         bridgeName: "unity.editor.executeMenuItem",
@@ -618,7 +618,7 @@ const _defs = [
         inputSchema: { type: "object", properties: {}, additionalProperties: false },
     },
 
-    // MARK: Undo
+    // Undo
     {
         safeName: "unity_undo_perform",
         bridgeName: "unity.undo.perform",
@@ -669,7 +669,7 @@ const _defs = [
         inputSchema: { type: "object", properties: {}, additionalProperties: false },
     },
 
-    // MARK: Test Runner
+    // Test Runner
     {
         safeName: "unity_test_list",
         bridgeName: "unity.test.list",
@@ -773,7 +773,7 @@ const _defs = [
         },
     },
 
-    // MARK: Prefab
+    // Prefab
     {
         safeName: "unity_prefab_load",
         bridgeName: "unity.prefab.load",
@@ -858,7 +858,7 @@ const _defs = [
         },
     },
 
-    // MARK: Capture
+    // Capture
     {
         safeName: "unity_capture_panel",
         bridgeName: "unity.capture.panel",
@@ -897,7 +897,7 @@ const _defs = [
         },
     },
 
-    // MARK: Reflection
+    // Reflection
     {
         safeName: "unity_reflection_search_types",
         bridgeName: "unity.reflection.searchTypes",
@@ -1088,7 +1088,7 @@ const _defs = [
         },
     },
 
-    // MARK: Eval
+    // Eval
     {
         safeName: "unity_eval",
         bridgeName: "unity.eval",
